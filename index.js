@@ -17,7 +17,12 @@ const fs = require("fs");
 // =====================================
 
 const TOKEN = process.env.DISCORD_TOKEN;
-const CLIENT_ID = "1568943966362280006";
+const CLIENT_ID = process.env.CLIENT_ID;
+
+if (!CLIENT_ID) {
+  console.error("❌ CLIENT_ID غير موجود في إعدادات Environment Variables");
+  process.exit(1);
+}
 
 const ADMIN_ROLE_ID = "1566628806079545386";
 
